@@ -1,0 +1,27 @@
+{
+  "app": {
+    "title": "Prova de Càlcul II",
+    "university": "Universitat Politècnica de Catalunya - Terrassa",
+    "course": "Càlcul II",
+    "emailDomain": "@upc.edu",
+    "colors": {
+      "primary": "#003366",
+      "secondary": "#0066cc",
+      "success": "#28a745",
+      "danger": "#dc3545"
+    }
+  },
+  "problems": {
+    "total": 4,
+    "timeLimit": null,
+    "allowPartialSubmission": true,
+    "saveFrequency": "autosave"
+  },
+  "features": {
+    "mathKeyboard": true,
+    "latex": true,
+    "exportJSON": true,
+    "exportCSV": true,
+    "offlineMode": true
+  }
+}

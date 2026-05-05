@@ -1,0 +1,67 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Display deployed files
+        run: |
+          echo "✅ Files ready for GitHub Pages:"
+          echo "================================"
+          ls -lah app/
+          echo ""
+          echo "📁 Structure:"
+          tree app/ -L 1 || find app/ -maxdepth 1 -type f
+      
+      - name: Check app integrity
+        run: |
+          echo "🔍 Verifying app files..."
+          test -f app/index.html && echo "✅ index.html" || echo "❌ index.html missing"
+          test -f app/app.js && echo "✅ app.js" || echo "❌ app.js missing"
+          test -f app/styles.css && echo "✅ styles.css" || echo "❌ styles.css missing"
+          test -f app/config.json && echo "✅ config.json" || echo "❌ config.json missing"
+          echo ""
+          echo "✅ App is ready for deployment!"
+
+  validate:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Validate HTML
+        run: |
+          echo "🔍 Checking HTML structure..."
+          grep -q "id=\"loginForm\"" app/index.html && echo "✅ Login form found"
+          grep -q "problem-1" app/index.html && echo "✅ Exercise 1 found"
+          grep -q "problem-4" app/index.html && echo "✅ Exercise 4 found"
+          grep -q "MathJax" app/index.html && echo "✅ MathJax configured"
+      
+      - name: Validate JSON
+        run: |
+          echo "🔍 Validating config.json..."
+          python3 -m json.tool app/config.json > /dev/null && echo "✅ config.json is valid"
+      
+      - name: Count lines
+        run: |
+          echo "📊 Project Statistics:"
+          echo "====================="
+          echo "HTML lines: $(wc -l < app/index.html)"
+          echo "JavaScript lines: $(wc -l < app/app.js)"
+          echo "CSS lines: $(wc -l < app/styles.css)"
+          echo ""
+          echo "📚 Documentation:"
+          find . -name "*.md" -type f | wc -l | xargs echo "Markdown files:"

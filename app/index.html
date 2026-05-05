@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prova de Càlcul II - UPC Terrassa</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.js"></script>
+    <!-- MathJax Configuration -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <div class="logo-section">
+                <h1>Prova de Càlcul II</h1>
+                <p class="subtitle">Universitat Politècnica de Catalunya - Terrassa</p>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="emailInput">Correu Electrònic (UPC)</label>
+                    <input 
+                        type="email" 
+                        id="emailInput" 
+                        placeholder="estudiant@upc.edu" 
+                        required
+                        autocomplete="email"
+                    >
+                    <p class="help-text">Usa el teu correu d'estudiant de la UPC</p>
+                </div>
+                
+                <div id="loginError" class="error-message" style="display: none;"></div>
+                
+                <button type="submit" class="btn btn-primary">Accedir a la Prova</button>
+            </form>
+            
+            <div class="info-box">
+                <p><strong>ℹ️ Informació:</strong> Aquesta prova és exclusivament per a estudiants de la UPC. Utilitza el teu correu institucional (@upc.edu).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Screen -->
+    <div id="appScreen" class="screen">
+        <header class="app-header">
+            <div class="header-left">
+                <h1>Prova de Càlcul II</h1>
+            </div>
+            <div class="header-right">
+                <span id="userEmail" class="user-info"></span>
+                <button id="logoutBtn" class="btn btn-secondary btn-small">Sortir</button>
+            </div>
+        </header>
+
+        <div class="app-container">
+            <!-- Problem Navigation -->
+            <aside class="sidebar">
+                <div class="problems-list">
+                    <h3>Exercicis</h3>
+                    <div class="problem-tabs">
+                        <button class="problem-tab active" data-problem="1">Exercici 1</button>
+                        <button class="problem-tab" data-problem="2">Exercici 2</button>
+                        <button class="problem-tab" data-problem="3">Exercici 3</button>
+                        <button class="problem-tab" data-problem="4">Exercici 4</button>
+                    </div>
+                </div>
+                
+                <div class="export-section">
+                    <button id="exportBtn" class="btn btn-success">📥 Exportar Resultats</button>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <!-- Problem 1 -->
+                <section id="problem-1" class="problem-section active">
+                    <div class="problem-header">
+                        <h2>Exercici 1: Geometria de la intersecció de tres circumferències</h2>
+                    </div>
+                    
+                    <div class="problem-statement">
+                        <p>Es considera una regió plana $D$ definida en el semiplà superior ($y \geq 0$) a partir de la interacció de tres recintes circulars de radi unitari. Siguin les corbes que delimiten aquests recintes:</p>
+                        <ul>
+                            <li>$C_1$: Circumferència centrada a l'origen $(0,0)$ i de radi 1</li>
+                            <li>$C_3$: Circumferència centrada al punt $(0,1)$ i de radi 1</li>
+                            <li>$C_2$: Circumferència centrada al punt $M$, on $M$ és el punt d'intersecció de $C_1$ i $C_3$ situat al primer quadrant ($x > 0$)</li>
+                        </ul>
+                        <p><strong>Calcula:</strong> $$\iint_D x \, dx \, dy$$</p>
+                    </div>
+
+                    <div class="answers-section">
+                        <div class="answer-field">
+                            <label for="p1-cambio">3.1. Canvi de coordenades (sí/no i quin tipus):</label>
+                            <textarea id="p1-cambio" class="math-input" placeholder="Ex: Sí, coordenades polars"></textarea>
+                        </div>
+
+                        <div class="answer-field">
+                            <label for="p1-formula">3.2. Fórmula del canvi de variable:</label>
+                            <textarea id="p1-formula" class="math-input" placeholder="Ex: x = r cos(θ), y = r sin(θ), |J| = r"></textarea>
+                        </div>
+
+                        <div class="answer-field">
+                            <label for="p1-ecuaciones">3.3. Equacions de les figures involucrades:</label>
+                            <textarea id="p1-ecuaciones" class="math-input" placeholder="Equacions de les circumferències en coordenades polars"></textarea>
+                        </div>
+
+                        <div class="answer-field">
+                            <label for="p1-intervals">3.4. Intervals d'integració:</label>
+                            <textarea id="p1-intervals" class="math-input" placeholder="Ex: r ∈ [0,1], θ ∈ [0,π/2]"></textarea>
+                        </div>
+
+                        <div class="answer-field">
+                            <label for="p1-resultat">3.5. Resultat de la integral:</label>
+                            <textarea id="p1-resultat" class="math-input" placeholder="Resultat final numèric oder simbòlic"></textarea>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Problem 2 -->
+                <section id="problem-2" class="problem-section">
+                    <div class="problem-header">
+                        <h2>Exercici 2: Integració Doble - Paràbola i recta</h2>
+                    </div>
+                    
+                    <div class="problem-statement">
+                        <p>Es considera la regió plana $D$ delimitada per les corbes següents en el primer quadrant:</p>
+                        <ul>
+                            <li>La paràbola d'equació $y = x^2$</li>
+                            <li>La recta d'equació $y = x + 2$</li>
+                            <li>L'eix d'abscisses ($y = 0$) i l'eix d'ordenades ($x = 0$)</li>
+                        </ul>
+                        <p><strong>Calcula l'àrea:</strong> $$\iint_D dA$$</p>
+                    </div>
+
+                    <div class="answers-section">
+                        <div class="answer-field">
+                            <label for="p2-cambio">3.1. Canvi de coordenades (sí/no i quin tipus):</label>
+                            <textarea id="p2-cambio" class="math-input" placeholder="Ex: No"></textarea>
+                        </div>
+
+                        <div class="answer-field">
+                            <label for="p2-formula">3.2. Fórmula del canvi de variable:</label>
+                            <textarea id="p2-formula" class="math-input" placeholder="Ex: No aplicable o x = x, y = y"></textarea>
+                        </div>
+
+                        <div class="answer-field">
+                            <label for="p2-ecuaciones">3.3. Equacions de les figures involucrades:</label>
+                            <textarea id="p2-ecuaciones" class="math-input" placeholder="Punts d'intersecció entre paràbola i recta"></textarea>
+                        </div>
+
+                        <div class="answer-field">
+                            <label for="p2-intervals">3.4. Intervals d'integració:</label>
+                            <textarea id="p2-intervals" class="math-input" placeholder="Ex: x ∈ [-2,1], y ∈ [x²,x+2]"></textarea>
+                        </div>
+
+                        <div class="answer-field">
+                            <label for="p2-resultat">3.5. Resultat de la integral:</label>
+                            <textarea id="p2-resultat" class="math-input" placeholder="Resultat final numèric o simbòlic"></textarea>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Problem 3 -->
+                <section id="problem-3" class="problem-section">
+                    <div class="problem-header">
+                        <h2>Exercici 3: Integració Doble - Paràbola i rectes diverses</h2>
+                    </div>
+                    
+                    <div class="problem-statement">
+                        <p>Es considera la regió plana $D$ delimitada per les corves següents:</p>
+                        <ul>
+                            <li>La paràbola d'equació $y = x^2$</li>
+                            <li>Les rectes d'equacions $y = 2 - x$, $y + x + 1 = 0$ i $x = 2$</li>
+                        </ul>
+                        <p><strong>Calcula:</strong> $$\iint_D (x + y) \, dx \, dy$$</p>
+                    </div>
+
+                    <div class="answers-section">
+                        <div class="answer-field">
+                            <label for="p3-cambio">3.1. Canvi de coordenades (sí/no i quin tipus):</label>
+                            <textarea id="p3-cambio" class="math-input" placeholder="Ex: No"></textarea>
+                        </div>
+
+                        <div class="answer-field">
+                            <label for="p3-formula">3.2. Fórmula del canvi de variable:</label>
+                            <textarea id="p3-formula" class="math-input" placeholder="No aplicable"></textarea>
+                        </div>
+
+                        <div class="answer-field">
+                            <label for="p3-ecuaciones">3.3. Equacions de les figures involucrades:</label>
+                            <textarea id="p3-ecuaciones" class="math-input" placeholder="Punts d'intersecció entre corbes"></textarea>
+                        </div>
+
+                        <div class="answer-field">
+                            <label for="p3-intervals">3.4. Intervals d'integració:</label>
+                            <textarea id="p3-intervals" class="math-input" placeholder="Intervals per a cada regió si cal dividir"></textarea>
+                        </div>
+
+                        <div class="answer-field">
+                            <label for="p3-resultat">3.5. Resultat de la integral:</label>
+                            <textarea id="p3-resultat" class="math-input" placeholder="Resultat final numèric o simbòlic"></textarea>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Problem 4 -->
+                <section id="problem-4" class="problem-section">
+                    <div class="problem-header">
+                        <h2>Exercici 4: Integració Triple - Esferes concèntriques</h2>
+                    </div>
+                    
+                    <div class="problem-statement">
+                        <p>Considerem dues esferes centrades a l'origen, amb radis 0.9 i 1 respectivament. Es considera la regió $D$ delimitada pels punts compresos entre les esferes que cumpleixen: $y > 0$, $x > 0$ i $z > 0$.</p>
+                        <p><strong>Calcula:</strong> $$\iiint_D \frac{y}{x^2 + y^2 + z^2} \, dx \, dy \, dz$$</p>
+                    </div>
+
+                    <div class="answers-section">
+                        <div class="answer-field">
+                            <label for="p4-cambio">3.1. Canvi de coordenades (sí/no i quin tipus):</label>
+                            <textarea id="p4-cambio" class="math-input" placeholder="Ex: Sí, coordenades esfèriques"></textarea>
+                        </div>
+
+                        <div class="answer-field">
+                            <label for="p4-formula">3.2. Fórmula del canvi de variable:</label>
+                            <textarea id="p4-formula" class="math-input" placeholder="x = ..., y = ..., z = ..., |J| = ..."></textarea>
+                        </div>
+
+                        <div class="answer-field">
+                            <label for="p4-ecuaciones">3.3. Equacions de les figures involucrades:</label>
+                            <textarea id="p4-ecuaciones" class="math-input" placeholder="Equacions de les esferes en coordenades esfèriques"></textarea>
+                        </div>
+
+                        <div class="answer-field">
+                            <label for="p4-intervals">3.4. Intervals d'integració:</label>
+                            <textarea id="p4-intervals" class="math-input" placeholder="Ex: ρ ∈ [0.9,1], θ ∈ [0,π/2], φ ∈ [0,π/2]"></textarea>
+                        </div>
+
+                        <div class="answer-field">
+                            <label for="p4-resultat">3.5. Resultat de la integral:</label>
+                            <textarea id="p4-resultat" class="math-input" placeholder="Resultat final numèric o simbòlic"></textarea>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Math Keyboard Modal -->
+    <div id="mathKeyboardModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Teclat Matemàtic</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="keyboard-display">
+                    <textarea id="keyboardDisplay" readonly></textarea>
+                </div>
+                
+                <div class="keyboard-buttons">
+                    <!-- Greek Letters -->
+                    <div class="keyboard-section">
+                        <h4>Lletres gregues</h4>
+                        <button type="button" class="key-btn" data-insert="α">α</button>
+                        <button type="button" class="key-btn" data-insert="β">β</button>
+                        <button type="button" class="key-btn" data-insert="γ">γ</button>
+                        <button type="button" class="key-btn" data-insert="θ">θ</button>
+                        <button type="button" class="key-btn" data-insert="π">π</button>
+                        <button type="button" class="key-btn" data-insert="ρ">ρ</button>
+                        <button type="button" class="key-btn" data-insert="φ">φ</button>
+                        <button type="button" class="key-btn" data-insert="Δ">Δ</button>
+                    </div>
+                    
+                    <!-- Math Operators -->
+                    <div class="keyboard-section">
+                        <h4>Operadors</h4>
+                        <button type="button" class="key-btn" data-insert="±">±</button>
+                        <button type="button" class="key-btn" data-insert="×">×</button>
+                        <button type="button" class="key-btn" data-insert="÷">÷</button>
+                        <button type="button" class="key-btn" data-insert="√">√</button>
+                        <button type="button" class="key-btn" data-insert="∞">∞</button>
+                        <button type="button" class="key-btn" data-insert="∑">∑</button>
+                        <button type="button" class="key-btn" data-insert="∫">∫</button>
+                        <button type="button" class="key-btn" data-insert="∂">∂</button>
+                    </div>
+
+                    <!-- Superscripts/Subscripts -->
+                    <div class="keyboard-section">
+                        <h4>Exponents i índexs</h4>
+                        <button type="button" class="key-btn" data-insert="^2">x²</button>
+                        <button type="button" class="key-btn" data-insert="^3">x³</button>
+                        <button type="button" class="key-btn" data-insert="^n">xⁿ</button>
+                        <button type="button" class="key-btn" data-insert="^{-1}">x⁻¹</button>
+                        <button type="button" class="key-btn" data-insert="_1">x₁</button>
+                        <button type="button" class="key-btn" data-insert="_2">x₂</button>
+                        <button type="button" class="key-btn" data-insert="_{i}">xᵢ</button>
+                    </div>
+
+                    <!-- Relations -->
+                    <div class="keyboard-section">
+                        <h4>Relacions</h4>
+                        <button type="button" class="key-btn" data-insert="=">= </button>
+                        <button type="button" class="key-btn" data-insert="≠">≠</button>
+                        <button type="button" class="key-btn" data-insert="≤">≤</button>
+                        <button type="button" class="key-btn" data-insert="≥">≥</button>
+                        <button type="button" class="key-btn" data-insert="∈">∈</button>
+                        <button type="button" class="key-btn" data-insert="∉">∉</button>
+                        <button type="button" class="key-btn" data-insert="⊂">⊂</button>
+                    </div>
+
+                    <!-- Functions -->
+                    <div class="keyboard-section">
+                        <h4>Funcions</h4>
+                        <button type="button" class="key-btn" data-insert="sin(θ)">sin</button>
+                        <button type="button" class="key-btn" data-insert="cos(θ)">cos</button>
+                        <button type="button" class="key-btn" data-insert="tan(θ)">tan</button>
+                        <button type="button" class="key-btn" data-insert="ln(x)">ln</button>
+                        <button type="button" class="key-btn" data-insert="log(x)">log</button>
+                        <button type="button" class="key-btn" data-insert="exp(x)">exp</button>
+                    </div>
+
+                    <!-- Intervals and Sets -->
+                    <div class="keyboard-section">
+                        <h4>Intervals i conjunts</h4>
+                        <button type="button" class="key-btn" data-insert="[">[ </button>
+                        <button type="button" class="key-btn" data-insert="]">]</button>
+                        <button type="button" class="key-btn" data-insert="{">{ </button>
+                        <button type="button" class="key-btn" data-insert="}">}</button>
+                        <button type="button" class="key-btn" data-insert="(">( </button>
+                        <button type="button" class="key-btn" data-insert=")">)</button>
+                        <button type="button" class="key-btn" data-insert="|">| </button>
+                    </div>
+                </div>
+
+                <div class="keyboard-actions">
+                    <button type="button" id="keyboardClear" class="btn btn-secondary">Netejar</button>
+                    <button type="button" id="keyboardInsert" class="btn btn-primary">Insertar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

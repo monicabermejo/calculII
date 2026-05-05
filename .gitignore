@@ -1,0 +1,31 @@
+# OS Files
+.DS_Store
+Thumbs.db
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node (si lo usamos en futuro)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build outputs
+dist/
+build/
+
+# Backup files
+*.bak
+*.tmp
+~*
+
+# System files
+.AppleDouble
+.LSOverride
+*.pem
+*.key
