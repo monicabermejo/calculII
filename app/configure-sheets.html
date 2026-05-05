@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuració - CalculII Google Sheets</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #003366 0%, #0066cc 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            color: #003366;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+        
+        .instruction {
+            background: #f0f7ff;
+            border-left: 4px solid #0066cc;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+        }
+        
+        .instruction h3 {
+            color: #003366;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+        
+        .instruction p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+        
+        .instruction code {
+            background: white;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            color: #d63384;
+            font-family: monospace;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        input[type="url"],
+        input[type="text"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="url"]:focus,
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+        
+        .help-text {
+            font-size: 0.8rem;
+            color: #999;
+            margin-top: 0.3rem;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        button {
+            flex: 1;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        
+        .btn-save {
+            background: #0066cc;
+            color: white;
+        }
+        
+        .btn-save:hover {
+            background: #0052a3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
+        }
+        
+        .btn-test {
+            background: #f0f7ff;
+            color: #0066cc;
+            border: 2px solid #0066cc;
+        }
+        
+        .btn-test:hover {
+            background: #e6f2ff;
+        }
+        
+        .status {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+            display: none;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            border: 1px solid #28a745;
+            color: #155724;
+            display: block;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            border: 1px solid #dc3545;
+            color: #721c24;
+            display: block;
+        }
+        
+        .status.info {
+            background: #d1ecf1;
+            border: 1px solid #17a2b8;
+            color: #0c5460;
+            display: block;
+        }
+        
+        .step {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .step:last-child {
+            border-bottom: none;
+        }
+        
+        .step-number {
+            display: inline-block;
+            background: #0066cc;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+        
+        .url-example {
+            background: #f5f5f5;
+            padding: 0.75rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            word-break: break-all;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚙️ Configuració Google Sheets</h1>
+        <p class="subtitle">Configurar la integració de Google Sheets per guardar respostes automàticament</p>
+        
+        <div class="step">
+            <h3><span class="step-number">1</span>Crear Google Sheet</h3>
+            <p>Anar a <strong>sheets.google.com</strong> i crear una fulla nova amb les capçaleres:</p>
+            <ul style="margin: 1rem 0 0 2rem; color: #555;">
+                <li>A: Timestamp</li>
+                <li>B: Email</li>
+                <li>C-G: Problema 1 (5 camps)</li>
+                <li>H-L: Problema 2 (5 camps)</li>
+                <li>M-Q: Problema 3 (5 camps)</li>
+                <li>R-V: Problema 4 (5 camps)</li>
+            </ul>
+        </div>
+        
+        <div class="step">
+            <h3><span class="step-number">2</span>Crear Apps Script</h3>
+            <p>A la mateixa carpeta:</p>
+            <ul style="margin: 1rem 0 0 2rem; color: #555;">
+                <li>Extensiones → Apps Script</li>
+                <li>Copiar codi de <strong>GOOGLE-SHEETS-SETUP.md</strong></li>
+                <li>Deploy → Web app → Anyone</li>
+            </ul>
+        </div>
+        
+        <div class="step">
+            <h3><span class="step-number">3</span>Configurar URL</h3>
+            <p>Copiar la URL de deploy del Apps Script aquí:</p>
+            
+            <div class="form-group">
+                <label for="sheetUrl">URL del Apps Script:</label>
+                <input 
+                    type="url" 
+                    id="sheetUrl" 
+                    placeholder="https://script.google.com/macros/d/..."
+                    class="sheet-url-input"
+                >
+                <p class="help-text">Comença amb: https://script.google.com/macros/d/</p>
+            </div>
+            
+            <div class="buttons">
+                <button class="btn-test" onclick="testConnection()">🧪 Test</button>
+                <button class="btn-save" onclick="saveConfiguration()">💾 Guardar</button>
+            </div>
+            
+            <div id="status" class="status"></div>
+        </div>
+        
+        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #eee; background: #f9f9f9; padding: 1rem; border-radius: 6px;">
+            <h4 style="color: #333; margin-bottom: 0.5rem;">✅ Ja Configurat?</h4>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">
+                La configuració es guardada al navegador. Els estudiants podran enviar respostes a Google Sheets.
+            </p>
+            <button onclick="goToApp()" style="width: 100%; background: #28a745; color: white; padding: 0.75rem; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">
+                ➡️ Anar a la Prova
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        // Carregar URL guardada si existeix
+        window.addEventListener('load', function() {
+            const saved = localStorage.getItem('google_sheets_url');
+            if (saved) {
+                document.getElementById('sheetUrl').value = saved;
+                showStatus('✅ Configuració guardada', 'info');
+            }
+        });
+        
+        function saveConfiguration() {
+            const url = document.getElementById('sheetUrl').value.trim();
+            
+            if (!url) {
+                showStatus('❌ Introduïx una URL', 'error');
+                return;
+            }
+            
+            if (!url.startsWith('https://script.google.com/macros/d/')) {
+                showStatus('❌ La URL ha de començar amb: https://script.google.com/macros/d/', 'error');
+                return;
+            }
+            
+            // Guardar URL
+            localStorage.setItem('google_sheets_url', url);
+            
+            // Guardar a sessionStorage per a la app
+            sessionStorage.setItem('google_sheets_url', url);
+            
+            showStatus('✅ Configuració guardada correctament!', 'success');
+            
+            // Oferir anar a la app
+            setTimeout(() => {
+                if (confirm('Anar a la prova ara?')) {
+                    goToApp();
+                }
+            }, 1000);
+        }
+        
+        function testConnection() {
+            const url = document.getElementById('sheetUrl').value.trim();
+            
+            if (!url) {
+                showStatus('❌ Introduïx una URL primer', 'error');
+                return;
+            }
+            
+            showStatus('🔄 Fent test...', 'info');
+            
+            // Test: enviar datos de prueba
+            const testData = {
+                email: 'test@upc.edu',
+                p1_cambio: 'Test: Coordenades polars',
+                p1_formula: 'Test: x = r cos(θ)',
+                p1_ecuaciones: 'Test: r = 1',
+                p1_intervals: 'Test: 0 ≤ r ≤ 1, 0 ≤ θ ≤ π',
+                p1_resultat: 'Test: 1',
+                p2_cambio: '',
+                p2_formula: '',
+                p2_ecuaciones: '',
+                p2_intervals: '',
+                p2_resultat: '',
+                p3_cambio: '',
+                p3_formula: '',
+                p3_ecuaciones: '',
+                p3_intervals: '',
+                p3_resultat: '',
+                p4_cambio: '',
+                p4_formula: '',
+                p4_ecuaciones: '',
+                p4_intervals: '',
+                p4_resultat: ''
+            };
+            
+            fetch(url, {
+                method: 'POST',
+                body: JSON.stringify(testData)
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (result.status === 'success') {
+                    showStatus('✅ Test exitoso! Google Sheets està funcionant.', 'success');
+                } else {
+                    showStatus('❌ Error: ' + (result.message || 'Error desconegut'), 'error');
+                }
+            })
+            .catch(error => {
+                showStatus('❌ Error de connexió: ' + error.message, 'error');
+            });
+        }
+        
+        function showStatus(message, type) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = 'status ' + type;
+        }
+        
+        function goToApp() {
+            // Guardar URL a sessionStorage per a la app
+            const url = document.getElementById('sheetUrl').value.trim();
+            if (url) {
+                sessionStorage.setItem('google_sheets_url', url);
+            }
+            window.location.href = './index.html';
+        }
+    </script>
+</body>
+</html>

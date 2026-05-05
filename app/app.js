@@ -1,3 +1,6 @@
+// ===== GOOGLE SHEETS CONFIGURATION =====
+const GOOGLE_SHEETS_URL = ""; // PEG LA URL DEL APPS SCRIPT AQUI
+
 // ===== DATA STRUCTURE =====
 const problems = [
     {
@@ -45,6 +48,11 @@ const problems = [
         }
     }
 ];
+
+// ===== STATE =====
+// Leer URL de Google Sheets (guardada en configurador)
+let GOOGLE_SHEETS_URL = localStorage.getItem('google_sheets_url') || 
+                         sessionStorage.getItem('google_sheets_url') || '';
 
 // ===== STATE =====
 let currentUser = null;
@@ -279,6 +287,11 @@ function exportResults() {
         return;
     }
     
+    // Guardar a Google Sheets
+    if (GOOGLE_SHEETS_URL) {
+        saveToGoogleSheets(allResponses);
+    }
+    
     // Ask user for format
     const format = confirm('Exportar com a JSON? (OK per JSON, Cancel per CSV)') ? 'json' : 'csv';
     
@@ -328,6 +341,61 @@ function getFieldName(fieldKey) {
 }
 
 function downloadFile(content, filename, type) {
+
+    // ===== GOOGLE SHEETS =====
+    function saveToGoogleSheets(allResponses) {
+        if (!GOOGLE_SHEETS_URL) {
+            console.log('Google Sheets URL no configurada');
+            return;
+        }
+    
+        try {
+            // Preparar datos para enviar
+            const data = {
+                email: currentUser,
+                p1_cambio: allResponses.problem_1?.cambio || '',
+                p1_formula: allResponses.problem_1?.formula || '',
+                p1_ecuaciones: allResponses.problem_1?.ecuaciones || '',
+                p1_intervals: allResponses.problem_1?.intervals || '',
+                p1_resultat: allResponses.problem_1?.resultat || '',
+                p2_cambio: allResponses.problem_2?.cambio || '',
+                p2_formula: allResponses.problem_2?.formula || '',
+                p2_ecuaciones: allResponses.problem_2?.ecuaciones || '',
+                p2_intervals: allResponses.problem_2?.intervals || '',
+                p2_resultat: allResponses.problem_2?.resultat || '',
+                p3_cambio: allResponses.problem_3?.cambio || '',
+                p3_formula: allResponses.problem_3?.formula || '',
+                p3_ecuaciones: allResponses.problem_3?.ecuaciones || '',
+                p3_intervals: allResponses.problem_3?.intervals || '',
+                p3_resultat: allResponses.problem_3?.resultat || '',
+                p4_cambio: allResponses.problem_4?.cambio || '',
+                p4_formula: allResponses.problem_4?.formula || '',
+                p4_ecuaciones: allResponses.problem_4?.ecuaciones || '',
+                p4_intervals: allResponses.problem_4?.intervals || '',
+                p4_resultat: allResponses.problem_4?.resultat || ''
+            };
+        
+            // Enviar a Google Sheets
+            fetch(GOOGLE_SHEETS_URL, {
+                method: 'POST',
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (result.status === 'success') {
+                    console.log('✅ Dades guardades a Google Sheets');
+                } else {
+                    console.log('⚠️ Error al guardar:', result.message);
+                }
+            })
+            .catch(error => {
+                console.log('Error de xarxa:', error);
+            });
+        
+        } catch (error) {
+            console.log('Error preparant dades:', error);
+        }
+    }
     const blob = new Blob([content], { type: type });
     const url = window.URL.createObjectURL(blob);
     const link = document.createElement('a');
